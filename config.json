@@ -1,0 +1,15 @@
+{
+    "troop_confidence": 0.88,
+    "request_confidence": 0.88,
+    "stop_hotkey": "F5",
+    "default_donate_items": [
+        9
+    ],
+    "default_request_count": 1,
+    "handled_request_cooldown": 120,
+    "strict_request_match": true,
+    "max_scroll_attempts": 4,
+    "click_delay_troops": 0.2,
+    "click_delay_spells": 0.2,
+    "panel_open_delay": 1.2
+}

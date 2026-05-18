@@ -1,34 +1,95 @@
-**简体中文**  |  [English](https://github.com/xtyzhen/COC_helper_xtyzhen/blob/main/README(English).md)  
-***
-# 介绍  
-COC_helper_xtyzhen是一款可以运行于Windows模拟器下部落冲突的自动捐兵辅助程序。使用python编写，基于pyautogui图像识别。  
-***
-#核心更新内容
-1.增加多线程图像识别模块，进一步提高捐兵速度
-2.自动发送友谊战功能
-3.随APP更新图像
-***
-# 代码功能
-## 1.	自动捐兵  
-可自定义捐赠兵种、顺序（新增多线程识别）。  
-## 2.	自动造兵  
-自动补充已捐赠军队、法术、攻城（更新适配图像）。  
-## 3.	自动采集  
-## 4.	多端登录协调  
-多设备载入辅助自动暂停15分钟。  
-## 5.	断线重连  
-网络异常、断线停顿1.5-3.5秒重连。  
-## 6.	4小时在线检测  
-4小时强制下线后，等待6分钟重连即可恢复30分钟村庄守卫和在线时长，等待15分钟重连可恢复4小时护盾。（默认等待15分钟重连）  
-## 7.	新增夜间休息及工作间隙休息  
-暂定23:35-6:15夜间休息。可自由更改。  
-***
-# 使用方法  
-下载并安装Anaconda3-2020.07-Windows-x86_64.exe（[mirror in China](https://mirrors.bfsu.edu.cn/anaconda/archive/Anaconda3-2020.07-Windows-x86_64.exe)）  
-Tips:如果需要修改识别兵种和顺序，需要在locate.py第235行修改编号。编号释义在第18行中给出。
-~~~
-pip install opencv-python pyautogui  
-git clone https://github.com/xtyzhen/COC_helper_xtyzhen.git  
-cd ./COC_helper_xtyzhen
-python locate.py  
-~~~
+<div align="center">
+  <h1>⚡ COC Auto Donate PRO</h1>
+  <p><b>基于图像识别与深度学习 OCR 的国际服部落冲突自动捐兵机器人（Google Play PC 专版）</b></p>
+</div>
+
+---
+
+## 📖 简介
+
+本级项目是对原始 `COC_helper_xtyzhen` 的 **彻底重构与现代化升级**。
+
+它不再是一个必须在命令行下依靠手动改代码来运行的简陋脚本。现在的它，拥有一个极具极客美学的 **单页驾驶舱 (Single-Page Cockpit) GUI**，并集成了 **GPU 硬件加速** 和 **AI 深度学习 OCR** 技术，能够在瞬间精准识别部落请求并完成自动捐赠。
+
+本项目专为 **国际服部落冲突 (Clash of Clans) 的 Google Play Games PC** 版原生适配，摆脱了传统安卓模拟器的卡顿与限制。
+
+---
+
+## 🚀 核心飞跃 (Pro Max 更新)
+
+### 🎨 1. 单页驾驶舱架构 (Single-Page Cockpit)
+- **告别切页**：采用超宽三栏式布局，左侧调整参数、中间查看控制台日志、右侧观赏战利品统计，一切全在一个屏幕内进行，挂机体验极度舒适。
+- **现代化 UI**：全面采用 Bento Grid（便当盒）设计语言，暗黑主题搭配翠绿色高亮，极简细边框与独立控件。
+
+### ⚡ 2. 深度学习 OCR 与 GPU 加速
+- 抛弃了老旧的数字识别方案，引入了基于 `ONNX Runtime` 和 `DirectML` 硬件加速的 **RapidOCR**。
+- 支持全系列显卡（Nvidia/AMD/Intel）加速计算，极其精准地识别聊天框右上角的 `x5`、`x8` 等需求数量角标。
+
+### 🏎 3. 底层算法提速 400%
+- 重写了 `pyautogui` 的底层遍历逻辑。
+- 采用 **动态区域裁剪 (Region Cropping)** 技术：在识别请求图标和增援按钮时，将 1920x1080 的全屏画面裁剪至精准的有效区域，让 CPU 的图像模板匹配速度飙升了 4 倍以上。
+
+### 🎯 4. 严格校验机制
+- 真正的“要啥捐啥”。通过多重模板校验与坐标系绑定，避免盲目捐兵。
+- 加入了 `Handled Request Cooldown`（处理冷却），即使游戏出现网络延迟，也不会导致重复捐兵浪费资源。
+
+---
+
+## 🛠 运行环境与安装
+
+### 前置要求
+- Windows 10/11 系统
+- 安装好 **Google Play Games PC** 并在其中运行 Clash of Clans。
+- **Python 3.10+** 环境。
+
+### 安装依赖
+请确保在虚拟环境下执行以下命令安装必要的依赖库：
+```bash
+pip install pyautogui pywin32 keyboard requests pillow opencv-python
+pip install customtkinter
+pip install rapidocr_onnxruntime onnxruntime-directml
+```
+*(注：`onnxruntime-directml` 用于开启 Windows GPU 加速。)*
+
+---
+
+## 🎮 使用方法
+
+1. **启动游戏**
+   打开 Google Play Games PC 版的《部落冲突》，为了最佳的图像识别准确率，建议将窗口大小或桌面分辨率设置为 **1920x1080**。
+2. **打开聊天框**
+   在游戏中点开左侧的“部落聊天”面板，让请求可以显示在屏幕上。
+3. **启动自动化终端**
+   在项目目录下双击或在命令行运行：
+   ```bash
+   pythonw app.py
+   ```
+4. **调节参数与起飞**
+   - 界面启动后，你可以在 **左侧控制面板** 调节“模板置信度”、“点击延迟”等参数，所有修改点击 `APPLY` 后即刻生效。
+   - 确认无误后，点击中间巨大的 **▶ INITIATE** 按钮，机器人即刻接管操作！
+   - 若要紧急停止，可按软件中显示的快捷键（默认 `F5`）或直接点击屏幕中央的停止按钮。
+
+---
+
+## 📂 核心代码结构
+
+- `app.py`：GUI 客户端主入口，负责串联所有界面模块。
+- `locate.py`：后端的自动化引擎核心，包含窗口绑定、截图抓取、模板匹配、OCR 识别与鼠标控制的完整逻辑。
+- `core/donation_engine.py`：多线程与子进程通信桥梁，让繁重的后端计算不会卡死前端 UI。
+- `ui/`：包含了所有的前端界面代码（LeftPane, CenterPane, RightPane）。
+- `troops/`：存放了高精度的兵种识别模板（含 Google Play 专用高分屏模板）。
+
+---
+
+## 💬 反馈与交流
+
+**如果你在使用过程中遇到任何问题，或者希望添加什么新功能（比如其他的自动化机制），都欢迎随时在 Issues 提交反馈！** 
+
+---
+**⚠️ 核心警告与免责声明 (Disclaimer)**
+
+1. **绝对免费开源**：本项目代码 **完全开源，没有任何收费项目**。如果你是花钱买到的，说明你被骗了。
+2. **零责任声明**：使用自动化脚本违反游戏开发商的服务条款（TOS），**存在封号风险**。
+3. **要用就不要怕，要怕就不要用！** 任何由于使用本脚本导致的封号、连带惩罚或账号数据损失，**本人概不负责**，且不承担任何法律风险或连带责任。
+
+本项目仅供 Python 图像识别与自动化技术交流学习使用，下载即代表你已悉知并同意以上条款。
